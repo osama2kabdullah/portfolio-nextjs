@@ -30,6 +30,7 @@ export default function ContactForm() {
       form.append("_template", "table");
 
       const response = await fetch(
+        
         `https://formsubmit.co/ajax/${siteConfig.email}`,
         {
           method: "POST",
@@ -70,7 +71,7 @@ export default function ContactForm() {
           onChange={handleChange}
           required
           placeholder="John Doe"
-          className="w-full px-4 py-2.5 rounded-xl border border-card-border bg-card text-foreground placeholder:text-muted-light focus:outline-none focus:ring-2 focus:ring-accent/30 focus:border-accent transition-all text-sm"
+          className="w-full px-4 py-2.5 rounded-none border border-card-border bg-card text-foreground placeholder:text-muted-light focus:outline-none focus:ring-2 focus:ring-accent/30 focus:border-accent transition-all text-sm"
         />
       </div>
 
@@ -89,7 +90,7 @@ export default function ContactForm() {
           onChange={handleChange}
           required
           placeholder="john@example.com"
-          className="w-full px-4 py-2.5 rounded-xl border border-card-border bg-card text-foreground placeholder:text-muted-light focus:outline-none focus:ring-2 focus:ring-accent/30 focus:border-accent transition-all text-sm"
+          className="w-full px-4 py-2.5 rounded-none border border-card-border bg-card text-foreground placeholder:text-muted-light focus:outline-none focus:ring-2 focus:ring-accent/30 focus:border-accent transition-all text-sm"
         />
       </div>
 
@@ -108,7 +109,7 @@ export default function ContactForm() {
           onChange={handleChange}
           required
           placeholder="Project Inquiry"
-          className="w-full px-4 py-2.5 rounded-xl border border-card-border bg-card text-foreground placeholder:text-muted-light focus:outline-none focus:ring-2 focus:ring-accent/30 focus:border-accent transition-all text-sm"
+          className="w-full px-4 py-2.5 rounded-none border border-card-border bg-card text-foreground placeholder:text-muted-light focus:outline-none focus:ring-2 focus:ring-accent/30 focus:border-accent transition-all text-sm"
         />
       </div>
 
@@ -127,14 +128,14 @@ export default function ContactForm() {
           required
           rows={5}
           placeholder="Tell me about your project..."
-          className="w-full px-4 py-2.5 rounded-xl border border-card-border bg-card text-foreground placeholder:text-muted-light focus:outline-none focus:ring-2 focus:ring-accent/30 focus:border-accent transition-all text-sm resize-none"
+          className="w-full px-4 py-2.5 rounded-none border border-card-border bg-card text-foreground placeholder:text-muted-light focus:outline-none focus:ring-2 focus:ring-accent/30 focus:border-accent transition-all text-sm resize-none"
         />
       </div>
 
       <button
         type="submit"
         disabled={status === "sending"}
-        className="w-full py-3 px-6 bg-accent text-white font-medium rounded-xl hover:bg-accent-hover focus:outline-none focus:ring-2 focus:ring-accent/30 disabled:opacity-50 disabled:cursor-not-allowed transition-all text-sm"
+        className="w-full py-3 px-6 bg-accent text-white font-medium rounded-none hover:bg-accent-hover focus:outline-none focus:ring-2 focus:ring-accent/30 disabled:opacity-50 disabled:cursor-not-allowed transition-all text-sm"
       >
         {status === "sending" ? (
           <span className="flex items-center justify-center gap-2">
@@ -162,7 +163,7 @@ export default function ContactForm() {
       </button>
 
       {status === "success" && (
-        <div className="flex items-center gap-2 p-3 bg-emerald-50 text-emerald-700 text-sm rounded-xl border border-emerald-200">
+        <div className="flex items-center gap-2 p-3 bg-emerald-50 text-emerald-700 text-sm rounded-none border border-emerald-200">
           <svg className="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
           </svg>
@@ -171,7 +172,7 @@ export default function ContactForm() {
       )}
 
       {status === "error" && (
-        <div className="flex items-center gap-2 p-3 bg-red-50 text-red-700 text-sm rounded-xl border border-red-200">
+        <div className="flex items-center gap-2 p-3 bg-red-50 text-red-700 text-sm rounded-none border border-red-200">
           <svg className="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
           </svg>

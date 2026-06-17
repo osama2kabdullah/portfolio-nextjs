@@ -3,7 +3,7 @@ export default function Skeleton({ className = "", variant = "text" }) {
     text: "h-4 w-full",
     heading: "h-8 w-3/4",
     image: "h-48 w-full",
-    avatar: "h-12 w-12 rounded-full",
+    avatar: "h-12 w-12 rounded-none",
     card: "h-64 w-full",
     button: "h-10 w-32",
   };
@@ -19,7 +19,7 @@ export default function Skeleton({ className = "", variant = "text" }) {
 
 export function CardSkeleton() {
   return (
-    <div className="bg-card rounded-2xl border border-card-border overflow-hidden">
+    <div className="bg-card rounded-none border border-card-border overflow-hidden">
       <Skeleton variant="image" className="rounded-none" />
       <div className="p-5 space-y-3">
         <Skeleton variant="text" className="w-20 h-5" />

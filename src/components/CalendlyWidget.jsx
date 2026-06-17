@@ -24,7 +24,7 @@ export default function CalendlyWidget({ url }) {
   return (
     <div
       ref={containerRef}
-      className="calendly-inline-widget rounded-2xl overflow-hidden border border-card-border"
+      className="calendly-inline-widget rounded-none overflow-hidden border border-card-border"
       data-url={url}
       style={{ minWidth: "280px", height: "630px" }}
     />

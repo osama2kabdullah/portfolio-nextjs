@@ -1,28 +1,24 @@
 import Link from "next/link";
 import Badge from "./Badge";
+import Image from "next/image";
 
 export default function BlogCard({ post }) {
   return (
     <Link
       href={`/blog/${post.slug}`}
-      className="group bg-card rounded-2xl border border-card-border overflow-hidden hover:shadow-lg hover:border-accent-subtle transition-all duration-300"
+      className="group bg-card rounded-none border border-card-border overflow-hidden hover:shadow-xl hover:shadow-accent/5 hover:border-accent-subtle transition-all duration-300"
     >
-      <div className="aspect-video bg-section-alt relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-accent/5 to-transparent flex items-center justify-center">
-          <svg
-            className="w-10 h-10 text-accent/20"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={1.5}
-              d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"
-            />
-          </svg>
-        </div>
+      <div className="bg-section-alt relative w-full">
+        {post.thumbnail ? (
+          <Image
+            src={post.thumbnail}
+            alt={post.title}
+            width={0}
+            height={0}
+            sizes="100vw"
+            className="w-full h-auto group-hover:scale-105 transition-transform duration-300"
+          />
+        ) : (<></>)}
       </div>
       <div className="p-5">
         <div className="flex items-center gap-3 mb-3">

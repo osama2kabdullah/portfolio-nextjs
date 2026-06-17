@@ -23,7 +23,7 @@ export default function FeaturedProjects() {
         <div className="text-center mt-10">
           <Link
             href="/projects"
-            className="inline-flex items-center px-6 py-3 bg-card border border-card-border text-foreground font-medium rounded-xl hover:border-accent-subtle hover:shadow-md transition-all text-sm"
+            className="inline-flex items-center px-6 py-3 bg-card border border-card-border text-foreground font-medium rounded-none hover:border-accent-subtle hover:shadow-md transition-all text-sm"
           >
             View All Projects
             <svg

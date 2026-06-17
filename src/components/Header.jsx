@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import Image from "next/image";
 import siteConfig from "@/data/siteConfig";
 
 const navLinks = [
@@ -11,6 +12,7 @@ const navLinks = [
   { href: "/projects", label: "Projects" },
   { href: "/blog", label: "Blog" },
   { href: "/testimonials", label: "Testimonials" },
+  { href: "/gallery", label: "Gallery" },
   { href: "/contact", label: "Contact" },
 ];
 
@@ -31,20 +33,20 @@ export default function Header() {
 
   return (
     <header
-      className={`sticky top-0 z-50 transition-all duration-300 ${
+      className={`fixed top-4 left-1/2 -translate-x-1/2 z-50 transition-all duration-300 w-[calc(100%-2rem)] max-w-7xl rounded-none ${
         scrolled
-          ? "bg-white/90 backdrop-blur-md shadow-sm border-b border-card-border"
-          : "bg-transparent"
+          ? "bg-white/80 backdrop-blur-xl shadow-lg border border-white/20"
+          : "bg-white/50 backdrop-blur-md shadow-sm border border-white/10"
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 lg:h-18">
+      <div className="px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between h-14 lg:h-16">
           {/* Logo / Name */}
           <Link
             href="/"
             className="flex items-center gap-2 font-bold text-lg text-foreground hover:text-accent transition-colors"
           >
-            <span className="w-8 h-8 rounded-lg bg-accent text-white flex items-center justify-center text-sm font-bold">
+            <span className="w-8 h-8 rounded-none bg-accent text-white flex items-center justify-center text-sm font-bold">
               {siteConfig.firstName.charAt(0)}
               {siteConfig.lastName.charAt(0)}
             </span>
@@ -57,7 +59,7 @@ export default function Header() {
               <Link
                 key={link.href}
                 href={link.href}
-                className={`px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
+                className={`px-3 py-2 rounded-none text-sm font-medium transition-colors ${
                   pathname === link.href
                     ? "text-accent bg-accent-light"
                     : "text-muted hover:text-foreground hover:bg-section-alt"
@@ -78,33 +80,19 @@ export default function Header() {
             >
               Download CV
             </a>
-            <a
-              href={siteConfig.upworkUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-accent text-white text-sm font-medium rounded-lg hover:bg-accent-hover transition-colors"
+            <Link
+              href="/hire"
+              className="inline-flex items-center gap-2 px-5 py-2 bg-accent text-white text-sm font-medium rounded-none hover:bg-accent-hover transition-colors shadow-md shadow-accent/20"
             >
-              <svg
-                className="w-4 h-4"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
-                />
-              </svg>
+              <Image src="/images/upwork-logo.png" alt="Upwork" width={16} height={16} className="object-contain brightness-0 invert" />
               Hire Me
-            </a>
+            </Link>
           </div>
 
           {/* Mobile Menu Button */}
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
-            className="lg:hidden p-2 rounded-lg text-muted hover:text-foreground hover:bg-section-alt transition-colors"
+            className="lg:hidden p-2 rounded-none text-muted hover:text-foreground hover:bg-section-alt transition-colors"
             aria-label="Toggle navigation menu"
           >
             {mobileOpen ? (
@@ -122,13 +110,13 @@ export default function Header() {
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="lg:hidden border-t border-card-border bg-white">
+        <div className="lg:hidden absolute top-full left-0 right-0 mt-2 bg-white/95 backdrop-blur-xl border border-card-border rounded-none shadow-xl overflow-hidden">
           <nav className="px-4 py-4 space-y-1">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                className={`block px-4 py-2.5 rounded-lg text-sm font-medium transition-colors ${
+                className={`block px-4 py-2.5 rounded-none text-sm font-medium transition-colors ${
                   pathname === link.href
                     ? "text-accent bg-accent-light"
                     : "text-muted hover:text-foreground hover:bg-section-alt"
@@ -146,14 +134,12 @@ export default function Header() {
               >
                 📄 Download CV
               </a>
-              <a
-                href={siteConfig.upworkUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="block px-4 py-2.5 bg-accent text-white text-sm font-medium rounded-lg text-center hover:bg-accent-hover transition-colors"
+              <Link
+                href="/hire"
+                className="block px-4 py-2.5 bg-accent text-white text-sm font-medium rounded-none text-center hover:bg-accent-hover transition-colors shadow-sm shadow-accent/20"
               >
                 Hire Me on Upwork
-              </a>
+              </Link>
             </div>
           </nav>
         </div>

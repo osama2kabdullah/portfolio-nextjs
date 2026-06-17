@@ -5,17 +5,19 @@ export default function ContactCTA() {
     <section className="py-16 lg:py-24">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <h2 className="text-3xl sm:text-4xl font-bold text-foreground tracking-tight mb-4">
-          Let&apos;s Work Together
+          Need a Custom Shopify Solution?
         </h2>
+
         <p className="text-lg text-muted mb-8 max-w-xl mx-auto">
-          Have a project in mind? I&apos;d love to hear about it. Get in touch
-          and let&apos;s discuss how I can help bring your vision to life.
+          Whether you need a custom Shopify theme, performance optimization, or advanced
+          storefront features, I can help you build a fast and scalable solution tailored
+          to your business goals.
         </p>
         <Link
           href="/contact"
-          className="inline-flex items-center px-8 py-3.5 bg-accent text-white font-medium rounded-xl hover:bg-accent-hover transition-all shadow-sm hover:shadow-md text-sm"
+          className="inline-flex items-center px-8 py-3.5 bg-accent text-white font-medium rounded-none hover:bg-accent-hover transition-all shadow-lg shadow-accent/20 hover:shadow-xl text-sm"
         >
-          Get in Touch
+          Request a Quote
           <svg
             className="w-4 h-4 ml-2"
             fill="none"

@@ -1,6 +1,6 @@
 export default function TestimonialCard({ testimonial }) {
   return (
-    <div className="bg-card rounded-2xl border border-card-border p-6 hover:shadow-md hover:border-accent-subtle transition-all duration-300">
+    <div className="bg-card rounded-none border border-card-border p-8 hover:shadow-xl hover:shadow-accent/5 hover:border-accent-subtle transition-all duration-300">
       {/* Stars */}
       <div className="flex items-center gap-0.5 mb-4">
         {Array.from({ length: 5 }).map((_, i) => (
@@ -24,7 +24,7 @@ export default function TestimonialCard({ testimonial }) {
 
       {/* Author */}
       <div className="flex items-center gap-3">
-        <div className="w-10 h-10 rounded-full bg-accent-light text-accent flex items-center justify-center text-sm font-bold">
+        <div className="w-10 h-10 rounded-none bg-accent-light text-accent flex items-center justify-center text-sm font-bold">
           {testimonial.name
             .split(" ")
             .map((n) => n[0])

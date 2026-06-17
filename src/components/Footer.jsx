@@ -1,5 +1,6 @@
 import Link from "next/link";
 import siteConfig from "@/data/siteConfig";
+import Image from "next/image";
 
 const quickLinks = [
   { href: "/about", label: "About" },
@@ -19,7 +20,7 @@ export default function Footer() {
           {/* Brand */}
           <div>
             <Link href="/" className="flex items-center gap-2 mb-4">
-              <span className="w-8 h-8 rounded-lg bg-accent text-white flex items-center justify-center text-sm font-bold">
+              <span className="w-8 h-8 rounded-none bg-accent text-white flex items-center justify-center text-sm font-bold">
                 {siteConfig.firstName.charAt(0)}
                 {siteConfig.lastName.charAt(0)}
               </span>
@@ -34,7 +35,7 @@ export default function Footer() {
                   href={siteConfig.social.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-9 h-9 rounded-lg bg-stone-800 flex items-center justify-center text-stone-400 hover:text-white hover:bg-stone-700 transition-colors"
+                  className="w-9 h-9 rounded-none bg-stone-800 flex items-center justify-center text-stone-400 hover:text-white hover:bg-stone-700 transition-colors"
                   aria-label="GitHub"
                 >
                   <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
@@ -47,7 +48,7 @@ export default function Footer() {
                   href={siteConfig.social.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-9 h-9 rounded-lg bg-stone-800 flex items-center justify-center text-stone-400 hover:text-white hover:bg-stone-700 transition-colors"
+                  className="w-9 h-9 rounded-none bg-stone-800 flex items-center justify-center text-stone-400 hover:text-white hover:bg-stone-700 transition-colors"
                   aria-label="LinkedIn"
                 >
                   <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
@@ -55,17 +56,21 @@ export default function Footer() {
                   </svg>
                 </a>
               )}
-              {siteConfig.social.twitter && (
+              {siteConfig.social.upwork && (
                 <a
-                  href={siteConfig.social.twitter}
+                  href={siteConfig.social.upwork}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-9 h-9 rounded-lg bg-stone-800 flex items-center justify-center text-stone-400 hover:text-white hover:bg-stone-700 transition-colors"
-                  aria-label="Twitter"
+                  className="rounded-none bg-[#154351] flex items-center justify-center transition-colors"
+                  aria-label="Upwork"
                 >
-                  <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-                  </svg>
+                  <Image
+                    src="/images/up-logo-inverse.png"
+                    alt="Upwork"
+                    width={65}
+                    height={65}
+                    className="w-20 h-9 object-contain"
+                  />
                 </a>
               )}
             </div>
@@ -138,7 +143,6 @@ export default function Footer() {
           </p>
           <a
             href={siteConfig.upworkUrl}
-            target="_blank"
             rel="noopener noreferrer"
             className="text-sm text-accent hover:text-accent-hover transition-colors"
           >
