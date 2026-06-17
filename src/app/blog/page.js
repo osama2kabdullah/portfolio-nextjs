@@ -1,11 +1,23 @@
+import { generateMetadata } from "@/utils/seoMetadata";
 import blogs from "@/data/blogs";
 import BlogCard from "@/components/BlogCard";
 
-export const metadata = {
-  title: "Blog",
+const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "https://osama-abdullah.com";
+
+export const metadata = generateMetadata({
+  title: "Blog — Shopify Development Tips & Tutorials",
   description:
-    "Insights, tutorials, and tips on Shopify development, eCommerce strategy, and web development.",
-};
+    "Read in-depth insights, tutorials, and tips on Shopify theme development, eCommerce strategy, performance optimization, and web development best practices.",
+  url: `${baseUrl}/blog`,
+  keywords: [
+    "Shopify Blog",
+    "Shopify Development Tips",
+    "eCommerce Tutorials",
+    "Shopify Theme Development",
+    "Web Development Articles",
+    "Developer Blog",
+  ],
+});
 
 export default function BlogPage() {
   return (

@@ -1,12 +1,25 @@
+import { generateMetadata, generateStructuredData } from "@/utils/seoMetadata";
 import siteConfig from "@/data/siteConfig";
 import ContactForm from "@/components/ContactForm";
 import CalendlyWidget from "@/components/CalendlyWidget";
 
-export const metadata = {
-  title: "Contact",
+const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "https://osama-abdullah.com";
+
+export const metadata = generateMetadata({
+  title: "Contact — Hire a Shopify Developer",
   description:
-    "Get in touch to discuss your Shopify project. Book a meeting, send a message, or reach out on WhatsApp.",
-};
+    `Get in touch with ${siteConfig.name} to discuss your Shopify project. Book a meeting, send a message, or reach out on WhatsApp. Available for freelance work worldwide.`,
+  url: `${baseUrl}/contact`,
+  keywords: [
+    "Contact Shopify Developer",
+    "Hire Developer",
+    "Shopify Consultation",
+    "Get in Touch",
+    "Book a Meeting",
+    "Freelance Developer Available",
+  ],
+  type: "website",
+});
 
 export default function ContactPage() {
   return (

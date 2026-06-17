@@ -1,0 +1,30 @@
+# Robots.txt for optimal search engine crawling
+User-agent: *
+Allow: /
+Allow: /public/
+Disallow: /.next/
+Disallow: /node_modules/
+Disallow: /*.json$
+Disallow: /admin/
+
+# Crawl delay (in seconds) - allows time between requests
+Crawl-delay: 1
+
+# Sitemap location
+Sitemap: https://osama-abdullah.com/sitemap.xml
+Sitemap: https://osama-abdullah.com/rss.xml
+
+# Google Search Console
+# Uncomment to add your Google Search Console verification
+# User-agent: Googlebot
+# Allow: /
+
+# Specific rules for popular crawlers
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Slurp
+Allow: /

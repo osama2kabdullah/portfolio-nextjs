@@ -1,12 +1,24 @@
 import Link from "next/link";
 import Image from "next/image";
+import { generateMetadata, generateStructuredData } from "@/utils/seoMetadata";
 import siteConfig from "@/data/siteConfig";
 import Badge from "@/components/Badge";
 
-export const metadata = {
-  title: "About",
-  description: `Learn more about ${siteConfig.name}, a Shopify developer specializing in custom themes, store design, and app development.`,
-};
+const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "https://osama-abdullah.com";
+
+export const metadata = generateMetadata({
+  title: `About ${siteConfig.name}`,
+  description: `Learn more about ${siteConfig.name}, a Shopify developer specializing in custom themes, store design, and app development. ${siteConfig.experience[0].description}`,
+  url: `${baseUrl}/about`,
+  keywords: [
+    "About Shopify Developer",
+    "Developer Experience",
+    "Shopify Expert",
+    "Web Development Skills",
+    "Professional Developer",
+    "Freelance Shopify Developer",
+  ],
+});
 
 export default function AboutPage() {
   return (

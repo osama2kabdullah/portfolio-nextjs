@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <!-- Homepage -->
+  <url>
+    <loc>https://osama-abdullah.com</loc>
+    <lastmod>2026-06-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+
+  <!-- Main Pages -->
+  <url>
+    <loc>https://osama-abdullah.com/about</loc>
+    <lastmod>2026-06-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <url>
+    <loc>https://osama-abdullah.com/projects</loc>
+    <lastmod>2026-06-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <url>
+    <loc>https://osama-abdullah.com/blog</loc>
+    <lastmod>2026-06-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://osama-abdullah.com/contact</loc>
+    <lastmod>2026-06-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://osama-abdullah.com/testimonials</loc>
+    <lastmod>2026-06-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- Projects -->
+  <url>
+    <loc>https://osama-abdullah.com/projects/quantaslide-shopify-theme</loc>
+    <lastmod>2026-06-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://osama-abdullah.com/images/projects/quantaslide-thumb.jpg</image:loc>
+      <image:title>Quantaslide Shopify Theme</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://osama-abdullah.com/projects/blazing-fast-cart-drawer</loc>
+    <lastmod>2026-06-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://osama-abdullah.com/images/projects/fast-cart-thumb.jpg</image:loc>
+      <image:title>Ultimate Blazing Fast Cart Drawer</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://osama-abdullah.com/projects/template-development-starter</loc>
+    <lastmod>2026-06-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://osama-abdullah.com/projects/product-bundling-without-apps</loc>
+    <lastmod>2026-06-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://osama-abdullah.com/images/projects/custom-bundle.jpg</image:loc>
+      <image:title>Product Bundling without Apps</image:title>
+    </image:image>
+  </url>
+
+  <!-- Blog Posts -->
+  <url>
+    <loc>https://osama-abdullah.com/blog/benefit-of-using-git-in-shopify-theme-development</loc>
+    <lastmod>2024-10-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://osama-abdullah.com/images/blog/git-shopify-theme.jpg</image:loc>
+      <image:title>The Benefit of Using Git in Shopify Theme Development</image:title>
+    </image:image>
+  </url>
+</urlset>

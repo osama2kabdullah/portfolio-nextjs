@@ -3,6 +3,9 @@ import Link from "next/link";
 import blogs from "@/data/blogs";
 import Badge from "@/components/Badge";
 import Image from "next/image";
+import { generateMetadata as generateSeoMetadata, generateStructuredData } from "@/utils/seoMetadata";
+
+const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "https://osama-abdullah.com";
 
 export function generateStaticParams() {
   return blogs.map((post) => ({
@@ -15,10 +18,13 @@ export async function generateMetadata({ params }) {
   const post = blogs.find((p) => p.slug === resolvedParams.slug);
   if (!post) return {};
 
-  return {
+  return generateSeoMetadata({
     title: post.title,
     description: post.excerpt,
-  };
+    url: `${baseUrl}/blog/${post.slug}`,
+    image: post.thumbnail,
+    keywords: [post.category, post.title, "Shopify", "Development", "Tutorial"],
+  });
 }
 
 function renderContent(content) {
@@ -73,8 +79,33 @@ export default async function BlogPostPage({ params }) {
   const post = blogs.find((p) => p.slug === resolvedParams.slug);
   if (!post) notFound();
 
+  const structuredData = generateStructuredData("BlogPosting", {
+    headline: post.title,
+    description: post.excerpt,
+    image: post.thumbnail,
+    datePublished: post.date,
+    dateModified: post.date,
+    articleBody: post.content,
+    wordCount: post.content?.split(" ").length || 0,
+    readingTime: post.readTime,
+    author: {
+      "@type": "Person",
+      name: "Osama Abdullah",
+      url: baseUrl,
+    },
+    publisher: {
+      "@type": "Organization",
+      name: "Osama Abdullah",
+      url: baseUrl,
+    },
+  });
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+      />
       {/* Hero */}
       <section className="bg-gradient-to-br from-accent-light via-background to-section-alt pb-16 lg:pb-20 pt-24 lg:pt-28">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col justify-center items-center">

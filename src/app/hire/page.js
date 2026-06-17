@@ -1,10 +1,42 @@
+import { generateMetadata, generateStructuredData } from "@/utils/seoMetadata";
 import Image from "next/image";
 import CalendlyWidget from "@/components/CalendlyWidget";
 import siteConfig from "@/data/siteConfig";
 
+const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "https://osama-abdullah.com";
+
+export const metadata = generateMetadata({
+  title: "Hire — Get a Shopify Developer for Your Project",
+  description:
+    "Ready to hire a Shopify developer? Learn about my availability, process, and how we can work together to bring your eCommerce vision to life.",
+  url: `${baseUrl}/hire`,
+  keywords: [
+    "Hire Developer",
+    "Shopify Services",
+    "Freelance Developer",
+    "Web Development Services",
+    "eCommerce Solutions",
+    "Hire Shopify Developer",
+  ],
+  type: "website",
+});
+
 export default function HirePage() {
+  const schema = generateStructuredData("LocalBusiness", {
+    url: baseUrl,
+    email: siteConfig.email,
+    telephone: siteConfig.phone,
+    priceRange: "$$",
+    areaServed: "Worldwide",
+    knowsAbout: siteConfig.skills,
+  });
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+      />
       {/* Hero */}
       <section className="relative overflow-hidden pt-48 pb-16 bg-gradient-to-br from-accent-light via-background to-section-alt">
         <div className="max-w-5xl mx-auto px-4 text-center">

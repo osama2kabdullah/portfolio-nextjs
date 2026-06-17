@@ -1,11 +1,23 @@
+import { generateMetadata, generateStructuredData } from "@/utils/seoMetadata";
 import testimonials from "@/data/testimonials";
 import TestimonialCard from "@/components/TestimonialCard";
 
-export const metadata = {
-  title: "Testimonials",
+const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "https://osama-abdullah.com";
+
+export const metadata = generateMetadata({
+  title: "Client Testimonials — Shopify Developer",
   description:
-    "Read what clients say about working with me on their Shopify projects.",
-};
+    "Read what clients say about working with Osama Abdullah. See real feedback from satisfied Shopify store owners and project collaborators.",
+  url: `${baseUrl}/testimonials`,
+  keywords: [
+    "Testimonials",
+    "Client Reviews",
+    "Developer Feedback",
+    "Shopify Developer Reviews",
+    "Client Success Stories",
+  ],
+  type: "website",
+});
 
 export default function TestimonialsPage() {
   return (

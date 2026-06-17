@@ -1,9 +1,22 @@
+import { generateMetadata } from "@/utils/seoMetadata";
 import GalleryGrid from "@/components/GalleryGrid";
 
-export const metadata = {
-  title: "Gallery",
-  description: "A glimpse into my life and workspace.",
-};
+const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "https://osama-abdullah.com";
+
+export const metadata = generateMetadata({
+  title: "Gallery — Project Screenshots & Work Samples",
+  description:
+    "Browse a gallery of screenshots, mockups, and visual examples from my Shopify development projects and design work.",
+  url: `${baseUrl}/gallery`,
+  keywords: [
+    "Portfolio Gallery",
+    "Screenshots",
+    "Design Gallery",
+    "Project Visuals",
+    "Work Samples",
+  ],
+  type: "website",
+});
 
 export default function GalleryPage() {
   return (

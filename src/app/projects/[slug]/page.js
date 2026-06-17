@@ -3,6 +3,9 @@ import Link from "next/link";
 import projects from "@/data/projects";
 import Badge from "@/components/Badge";
 import ProjectImageGallery from "@/components/ProjectImageGallery";
+import { generateMetadata as generateSeoMetadata, generateStructuredData } from "@/utils/seoMetadata";
+
+const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "https://osama-abdullah.com";
 
 export function generateStaticParams() {
   return projects.map((project) => ({
@@ -15,10 +18,20 @@ export async function generateMetadata({ params }) {
   const project = projects.find((p) => p.slug === resolvedParams.slug);
   if (!project) return {};
 
-  return {
-    title: project.title,
-    description: project.tagline,
-  };
+  return generateSeoMetadata({
+    title: `${project.title} — ${project.tagline}`,
+    description: project.challenge || project.solution || project.tagline,
+    url: `${baseUrl}/projects/${project.slug}`,
+    image: project.thumbnail,
+    keywords: [
+      ...project.technologies,
+      project.category,
+      "Shopify",
+      "Portfolio",
+      "Case Study",
+    ],
+    type: "website",
+  });
 }
 
 export default async function ProjectDetailPage({ params }) {
@@ -31,8 +44,30 @@ export default async function ProjectDetailPage({ params }) {
   const nextProject =
     currentIndex < projects.length - 1 ? projects[currentIndex + 1] : null;
 
+  const structuredData = generateStructuredData("CreativeWork", {
+    "@type": "SoftwareApplication",
+    name: project.title,
+    description: project.challenge || project.tagline,
+    image: project.thumbnail,
+    creator: {
+      "@type": "Person",
+      name: "Osama Abdullah",
+    },
+    keywords: project.technologies.join(", "),
+    applicationCategory: "DeveloperApplication",
+    offers: {
+      "@type": "Offer",
+      url: project.liveUrl || baseUrl,
+    },
+    url: `${baseUrl}/projects/${project.slug}`,
+  });
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+      />
       {/* Hero */}
       <section className="bg-gradient-to-br from-accent-light via-background to-section-alt pb-16 lg:pb-20 pt-24 lg:pt-28">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col justify-center items-center">
